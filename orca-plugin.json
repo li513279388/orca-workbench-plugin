@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "sandboxed-ui",
+  "id": "workbench-bridge",
+  "name": "多智能体工作台桥接",
+  "version": "0.1.0",
+  "description": "把本机多智能体工作台（DSH + WorkBuddy + 本地工作群）接进 Orca：侧栏启动面板 + Capability Hub MCP 工具。",
+  "author": {
+    "name": "li513279388",
+    "url": "https://github.com/li513279388"
+  },
+  "repository": "https://github.com/li513279388/orca-workbench-plugin",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "pluginApi": 1,
+  "capabilities": [],
+  "contributes": {
+    "panels": [
+      {
+        "id": "workbench",
+        "title": "多智能体工作台",
+        "icon": "blocks",
+        "entry": "panel/index.html",
+        "ui": "html",
+        "whenHidden": "close"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "workbench-capability-hub",
+        "command": "D:\\deepseek\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+        "args": [
+          "E:\\deepseek -工作区\\多智能体集群工作台\\bin\\cap-mcp.mjs"
+        ]
+      }
+    ]
+  }
+}

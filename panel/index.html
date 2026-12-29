@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多智能体工作台</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: var(--orca-background, #0f172a);
+      --fg: var(--orca-foreground, #e5edf7);
+      --primary: var(--orca-primary, #3b82f6);
+      --panel: rgba(127, 140, 170, 0.12);
+      --line: rgba(127, 140, 170, 0.22);
+      --muted: rgba(127, 140, 170, 0.9);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--fg); font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+    body { padding: 14px; font-size: 13px; line-height: 1.55; }
+    .hero { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, rgba(59,130,246,.16), rgba(16,185,129,.08)); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.15); }
+    h1 { margin: 6px 0 4px; font-size: 18px; line-height: 1.25; font-weight: 700; }
+    .sub { margin: 0; color: var(--muted); font-size: 12px; }
+    .primary { width: 100%; margin-top: 12px; padding: 10px 12px; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font: inherit; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .primary:hover { filter: brightness(1.08); }
+    .row { display: flex; gap: 8px; margin-top: 8px; }
+    .btn { flex: 1; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--fg); font: inherit; font-size: 12px; cursor: pointer; }
+    .btn:hover { border-color: var(--primary); }
+    .section { margin-top: 14px; }
+    .label { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+    .member { display: flex; gap: 9px; align-items: flex-start; padding: 8px 10px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .avatar { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; flex: none; }
+    .member b { display: block; font-size: 12px; }
+    .member span { display: block; font-size: 11px; color: var(--muted); }
+    .step { display: flex; gap: 8px; margin: 6px 0; color: var(--muted); font-size: 12px; }
+    .num { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: var(--primary); border: 1px solid var(--line); }
+    code { font-family: Consolas, monospace; font-size: 11px; color: var(--fg); background: var(--panel); padding: 1px 4px; border-radius: 4px; }
+    .note { margin-top: 12px; padding: 8px 10px; border-radius: 9px; background: var(--panel); border: 1px dashed var(--line); font-size: 11px; color: var(--muted); }
+    .toast { position: fixed; left: 14px; right: 14px; bottom: 14px; padding: 9px 11px; border-radius: 9px; background: #111827; color: #f9fafb; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .toast.show { opacity: .96; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="eyebrow"><span class="dot"></span> LOCAL WORKBENCH</div>
+    <h1>多智能体工作台</h1>
+    <p class="sub">DSH 主力执行 · WorkBuddy 调度 · 本地工作群同步</p>
+    <button class="primary" id="openWorkgroup">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      打开本地工作群
+    </button>
+    <div class="row">
+      <button class="btn" id="openDesktop">启动桌面程序</button>
+      <button class="btn" id="openPluginRepo">插件仓库</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="label">工作台成员</div>
+    <div class="member"><div class="avatar" style="background:#10b981">DSH</div><div><b>DSH 执行员</b><span>Orca 里直接选 DeepSeek Harness（dsh --profile acp）</span></div></div>
+    <div class="member"><div class="avatar" style="background:#f59e0b">WB</div><div><b>WorkBuddy 调度员</b><span>拆单 / 派单 / 验收，工作群自动唤醒</span></div></div>
+    <div class="member"><div class="avatar" style="background:#8b5cf6">CX</div><div><b>Codex 评审员</b><span>经 DSH 的 subagent_codex 提供第二意见</span></div></div>
+  </div>
+
+  <div class="section">
+    <div class="label">在 Orca 里这样用</div>
+    <div class="step"><span class="num">1</span><span>新建工作区 / worktree，Agent 选 <b>DeepSeek Harness</b>；Orca 已原生支持 <code>dsh --profile acp</code>。</span></div>
+    <div class="step"><span class="num">2</span><span>在 <b>Settings → MCP servers → From plugins</b> 启用 <code>workbench-capability-hub</code>，代理即可调用工作台能力中心。</span></div>
+    <div class="step"><span class="num">3</span><span>本地工作群由桌面程序 <code>多智能体工作台.exe</code> 自动拉起；也可手动运行 <code>bin\start-workgroup.cmd</code>。</span></div>
+  </div>
+
+  <div class="note">
+    Capability Hub MCP 命令使用本机 Node 与工作台路径：<br>
+    <code>cap-mcp.mjs</code>（只读能力发现 + dsh-worker / workbuddy-dispatcher 调用）。
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('toast');
+      var timer = null;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+      }
+      function openExternal(url) {
+        try {
+          if (window.orca && window.orca.shell && window.orca.shell.openExternal) {
+            Promise.resolve(window.orca.shell.openExternal(url)).then(function (r) {
+              if (r && r.opened === false) showToast('已取消打开（需要允许该地址）');
+            }).catch(function (e) { showToast('打开失败：' + (e && e.message ? e.message : e)); });
+          } else {
+            window.open(url, '_blank', 'noopener');
+          }
+        } catch (e) { showToast('打开失败：' + e); }
+      }
+      document.getElementById('openWorkgroup').addEventListener('click', function () {
+        openExternal('http://127.0.0.1:8787');
+      });
+      document.getElementById('openDesktop').addEventListener('click', function () {
+        openExternal('http://127.0.0.1:8787');
+        showToast('若工作群未启动，请双击桌面「多智能体工作台」或运行 bin\\start-workgroup.cmd');
+      });
+      document.getElementById('openPluginRepo').addEventListener('click', function () {
+        openExternal('https://github.com/li513279388/orca-workbench-plugin');
+      });
+      try {
+        if (window.orca && window.orca.on) {
+          window.orca.on('theme', function (theme) {
+            document.documentElement.style.colorScheme = (theme && theme.colorScheme) || 'dark';
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
