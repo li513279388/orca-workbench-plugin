@@ -51,7 +51,7 @@
       打开本地工作群
     </button>
     <div class="row">
-      <button class="btn" id="openDesktop">启动桌面程序</button>
+      <button class="btn" id="openDesktop">备用打开方式</button>
       <button class="btn" id="openPluginRepo">插件仓库</button>
     </div>
   </div>
@@ -102,7 +102,7 @@
       });
       document.getElementById('openDesktop').addEventListener('click', function () {
         openExternal('http://127.0.0.1:8787');
-        showToast('若工作群未启动，请双击桌面「多智能体工作台」或运行 bin\\start-workgroup.cmd');
+        showToast('若页面未打开，请先双击桌面「多智能体工作台」或运行 bin\\start-workgroup.cmd 启动服务');
       });
       document.getElementById('openPluginRepo').addEventListener('click', function () {
         openExternal('https://github.com/li513279388/orca-workbench-plugin');

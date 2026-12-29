@@ -2,6 +2,8 @@
 
 把本机 **多智能体工作台**（DeepSeek Harness + WorkBuddy + 本地工作群）接进 Orca ADE：
 
+> 当前版本 0.1.1（v1.4.326 实测）。面板按钮通过 `orca.shell.openExternal` 打开本地工作群/仓库地址；启动本地服务请双击桌面「多智能体工作台」或运行 `bin\start-workgroup.cmd`。
+
 - 右侧栏新增 **「多智能体工作台」面板**：一键打开本地工作群、查看成员分工与在 Orca 里的使用步骤；
 - 通过 `contributes.mcpServers` 向 Orca 启动的代理提供 **`workbench-capability-hub`** MCP 服务（工作台 Capability Hub：能力发现 + `dsh-worker` / `workbuddy-dispatcher` 调用）。
 

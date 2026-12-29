@@ -4,7 +4,7 @@
   "execution": "sandboxed-ui",
   "id": "workbench-bridge",
   "name": "多智能体工作台桥接",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "把本机多智能体工作台（DSH + WorkBuddy + 本地工作群）接进 Orca：侧栏启动面板 + Capability Hub MCP 工具。",
   "author": {
     "name": "li513279388",
